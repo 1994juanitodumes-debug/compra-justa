@@ -1,2 +1,2 @@
 # compra-justa
-Aplicacion comparar precios y ayudar alas familias  a c9mprar segun su presupuesto
+Aplicacion comparar precios y ayudar alas familias  a comparar segun su presupuesto

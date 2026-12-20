@@ -47,7 +47,11 @@ button {
 <div id="lista"></div>
 <div id="resultado"></div>
 
-<script>
+¡Bienvenido a Compra Justa!
+Organiza la comida de tu familia para toda la semana.
+¿Cuántas personas viven en tu casa? 1 persona2 personas3 personas4 personas5 personas6 personas7 personas8 personas9 personas10 personas 
+¿Cuánto dinero tienes para la semana?
+Preparar mi menú semanal <script>
 let productos = [];
 
 function agregar() {
@@ -92,7 +96,32 @@ function calcular() {
       ". Te faltan: $" + (total-dinero).toFixed(2);
   }
 }
-</script>
+function prepararMenu() {
+  const personas = Number(document.getElementById("personas").value);
+  const dinero = Number(document.getElementById("presupuesto").value);
+
+  if (personas < 1 || dinero <= 0) {
+    alert("Ingresa cuántas personas viven en casa y cuánto dinero tienes.");
+    return;
+  }
+
+  const comidas = [
+    "Lunes: arroz con lentejas, pollo y ensalada.",
+    "Martes: sopa de verduras y arroz.",
+    "Miércoles: arroz con huevo y menestra.",
+    "Jueves: pollo con papas y verduras.",
+    "Viernes: arroz con atún y ensalada.",
+    "Sábado: sopa de pollo con verduras.",
+    "Domingo: arroz con menestra."
+  ];
+
+  const resultado = document.getElementById("menuSemanal");
+
+  resultado.innerHTML =
+    "<h3>Tu menú semanal para " + personas + " personas</h3>" +
+    "<p>Presupuesto disponible: $" + dinero.toFixed(2) + "</p>" +
+    comidas.map(comida => "<p>" + comida + "</p>").join("");
+}</script>
 
 </body>
 </html>

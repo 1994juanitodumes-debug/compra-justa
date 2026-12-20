@@ -1,16 +1,98 @@
-DOCTYPE html>
-html lang="es">
-head>
-meta charset="UTF-8">
-<meta name="viewport" content="width=device-width
-  , initial-scale=1.0">
-  title>Compra Justa</title>
-  </head>
-  <body>
- <h2>¿Cuánto dinero tienes para comprar?</h2>
-   <p>Compra Justa te ayuda a comprar mejor con el dinero que tienes.</p>
-   h2>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compra Justa</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background: #f1f8f2;
+}
+h1 { color: #247a3b; }
+input, button {
+  padding: 12px;
+  margin: 6px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+button {
+  background: #247a3b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+}
+#resultado {
+  margin-top: 20px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<h1>Compra Justa</h1>
+<p>Te ayudamos a comprar mejor con el dinero que tienes.</p>
+
+<h2>¿Cuánto dinero tienes?</h2>
+<input type="number" id="dinero" placeholder="Escribe tu presupuesto">
+
+<h2>Agrega tus productos</h2>
+<input type="text" id="producto" placeholder="Nombre del producto">
+<input type="number" id="precio" placeholder="Precio del producto">
+
+<button onclick="agregar()">Agregar producto</button>
 <button onclick="calcular()">Comparar precios</button>
+
+<div id="lista"></div>
 <div id="resultado"></div>
+
+<script>
+let productos = [];
+
+function agregar() {
+  let nombre = document.getElementById("producto").value;
+  let precio = Number(document.getElementById("precio").value);
+
+  if (!nombre || precio <= 0) {
+    alert("Escribe el producto y su precio.");
+    return;
+  }
+
+  productos.push({nombre, precio});
+  document.getElementById("producto").value = "";
+  document.getElementById("precio").value = "";
+  mostrar();
+}
+
+function mostrar() {
+  let lista = document.getElementById("lista");
+  lista.innerHTML = "<h3>Tu lista de compras</h3>";
+
+  productos.forEach(p => {
+    lista.innerHTML += "<p>" + p.nombre + " - $" + p.precio.toFixed(2) + "</p>";
+  });
+}
+
+function calcular() {
+  let dinero = Number(document.getElementById("dinero").value);
+  let total = productos.reduce((suma, p) => suma + p.precio, 0);
+  let resultado = document.getElementById("resultado");
+
+  if (dinero <= 0) {
+    resultado.innerHTML = "Primero escribe cuánto dinero tienes.";
+    return;
+  }
+
+  if (total <= dinero) {
+    resultado.innerHTML = "¡Sí te alcanza! Total: $" + total.toFixed(2) +
+      ". Te quedan: $" + (dinero-total).toFixed(2);
+  } else {
+    resultado.innerHTML = "No alcanza. Total: $" + total.toFixed(2) +
+      ". Te faltan: $" + (total-dinero).toFixed(2);
+  }
+}
+</script>
+
 </body>
 </html>

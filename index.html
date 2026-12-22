@@ -35,7 +35,7 @@ padding: 15px;
 padding: 20px;
 border-radius: 16px;
  margin-bottom: 18px;
--shadow: 0 3px 12px #00000012;
+box-shadow: 0 3px 12px #00000012;
  }
  h2 {
 color: #16834b;
@@ -119,24 +119,23 @@ resultado.innerHTML = `
 {nombre:"Banano", cantidad:"1 kg", precio:1.50},
 {nombre:"Zanahoria", cantidad:"1 kg", precio:1.00},
 {nombre:"Avena", cantidad:"500 g", precio:1.00}
-]; let total = 0;
-
+];
+  let total = 0;
 let lista = "<h3>Tu canasta de alimentos</h3>";
 
 alimentos.forEach(function(alimento) {
-total += alimento.precio;
-
-lista += `
-<p>${alimento.nombre} - ${alimento.cantidad} - $${alimento.precio.toFixed(2)}</p>
-`;
-  });
+  if (total + alimento.precio <= presupuesto) {
+    total += alimento.precio;
+    lista += `
+    <p>${alimento.nombre} - ${alimento.cantidad} - $${alimento.precio.toFixed(2)}</p>
+    `;
+  }
+});
 
 lista += `<h3>Total: $${total.toFixed(2)}</h3>`;
-
 lista += `<h3>Dinero restante: $${(presupuesto-total).toFixed(2)}</h3>`;
 
 resultado.innerHTML += lista;
-}
 </script>
  </body>
   </html>

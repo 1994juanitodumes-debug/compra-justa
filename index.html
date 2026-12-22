@@ -180,7 +180,12 @@ seleccionados.forEach(function(alimento) {
 lista += `<h3>Total: $${total.toFixed(2)}</h3>`;
 lista += `<h3>Dinero restante: $${(presupuesto-total).toFixed(2)}</h3>`;
 
-resultado.innerHTML = lista;
+ const porPersona = presupuesto / personas;
+const porDia = presupuesto / personas / 7;
+
+lista += `<p>Presupuesto por persona: $${porPersona.toFixed(2)} por semana</p>`;
+lista += `<p>Presupuesto diario por persona: $${porDia.toFixed(2)}</p>`;
+  resultado.innerHTML = lista;
 }
 </script>
  </body>

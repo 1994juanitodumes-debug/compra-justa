@@ -1,3 +1,117 @@
 <!DOCTYPE html>
-</html>
+<html lang="es">
+  <head>
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compra Justa</title>    
+<style>:
+ * { box-sizing: border-box; }
+ body {
+margin: 0;
+font-family: Arial, sans-serif;
+ background: #f1f7f2;
+ color: #26352b;
+  }
+  header {
+background: #16834b; 
+ color: white;
+text-align: center;
+ padding: 25px 15px;
+} 
+header h1 {  
+margin: 0;
+font-size: 30px;
+ }
+header p {
+margin-bottom: 0;
+}
+main {
+max-width: 650px;
+margin: 20px auto;
+padding: 15px; 
+} 
+.card {
+ background: white; 
+padding: 20px;
+border-radius: 16px;
+ margin-bottom: 18px;
+-shadow: 0 3px 12px #00000012;
+ }
+ h2 {
+color: #16834b;
+}
+label {
+display: block;
+margin: 14px 0 6px;
+font-weight: bold;
+}
+input {
+width: 100%;
+padding: 13px;
+border: 1px solid #ccc;
+border-radius: 9px;
+font-size: 16px;
+}
+ button {
+width: 100%;
+padding: 14px;
+background: #16834b;
+ color: white;
+border: none;
+border-radius: 9px;
+font-size: 16px;
+ font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Compra Justa</h1>
+<p>Organiza tus compras según tu presupuesto.</p>
+ <div class="card">
+<h2>¿Cuánto dinero tienes?</h2>
+<input type="number" id="presupuesto" placeholder="Escribe tu presupuesto en dólares">
+</div>
+<div class="card">
+<h2>¿Cuántas personas viven en casa?</h2>
+<input type="number" id="personas" placeholder="Número de personas">
+</div>
+<div class="card">
+<h2>¿En qué ciudad vives?</h2>
+<input type="text" id="ciudad" placeholder="Ejemplo: Guayaquil">
+</div>
+<button onclick="generarMenu()">Crear mi canasta</button>
+<div id="resultado"></div>
+ </div> 
+<script>
+function generarMenu() {
+const presupuesto = Number(document.getElementById("presupuesto").value);
+const personas = Number(document.getElementById("personas").value);
+const ciudad = document.getElementById("ciudad").value;
+const resultado = document.getElementById("resultado");
+if (presupuesto <= 0 || personas <= 0 || ciudad.trim() === "") {
+ resultado.innerHTML = "Completa todos los datos correctamente.";
+  return;
+}
+resultado.innerHTML = `
+<h2>Tu canasta familiar</h2>
+<p>Ciudad: ${ciudad}</p>
+<p>Personas: ${personas}</p>
+<p>Presupuesto disponible: $${presupuesto.toFixed(2)}</p>
+<h3>Organiza tus alimentos</h3>
+<ul>
+<li>Arroz y otros cereales</li>
+<li>Huevos y proteínas</li>
+<li>Verduras y hortalizas</li>
+<li>Frutas</li>
+<li>Legumbres</li>
+</ul>
+<p>Los precios pueden variar según el establecimiento.</p>
+`;
+ }
+ </script>
+ </body>
+  </html>
+
+  
 

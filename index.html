@@ -120,10 +120,21 @@ resultado.innerHTML = `
 {nombre:"Zanahoria", cantidad:"1 kg", precio:1.00},
 {nombre:"Avena", cantidad:"500 g", precio:1.00}
 ];
+ const factor = personas / 4;
+
+const alimentosAjustados = alimentos.map(function(alimento) {
+  const numero = parseFloat(alimento.cantidad);
+  const unidad = alimento.cantidad.replace(/[0-9.]/g, "").trim();
+
+  return {
+    nombre: alimento.nombre,
+    cantidad: (numero * factor).toFixed(2) + " " + unidad,
+    precio: alimento.precio * factor
+  };
+}); 
   let total = 0;
 let lista = "<h3>Tu canasta de alimentos</h3>";
-
-alimentos.forEach(function(alimento) {
+alimentosAjustados.forEach(function(alimento) {
   if (total + alimento.precio <= presupuesto) {
     total += alimento.precio;
     lista += `

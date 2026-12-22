@@ -109,7 +109,37 @@ resultado.innerHTML = `
 <p>Los precios pueden variar según el establecimiento.</p>
 `;
  }
- </script>
+ const alimentos = [
+{nombre:"Arroz", cantidad:"2 kg", precio:2.50},
+{nombre:"Huevos", cantidad:"12 unidades", precio:3.00},
+{nombre:"Pollo", cantidad:"1 kg", precio:4.00},
+{nombre:"Lentejas", cantidad:"1 kg", precio:2.00},
+{nombre:"Papa", cantidad:"2 kg", precio:2.00},
+{nombre:"Tomate", cantidad:"1 kg", precio:1.50},
+{nombre:"Cebolla", cantidad:"1 kg", precio:1.50},
+{nombre:"Banano", cantidad:"1 kg", precio:1.50},
+{nombre:"Zanahoria", cantidad:"1 kg", precio:1.00},
+{nombre:"Avena", cantidad:"500 g", precio:1.00}
+];
+
+let total = 0;
+
+let lista = "<h3>Tu canasta de alimentos</h3>";
+
+alimentos.forEach(function(alimento) {
+total += alimento.precio;
+
+lista += `
+<p>${alimento.nombre} - ${alimento.cantidad} - $${alimento.precio.toFixed(2)}</p>
+`;
+});
+
+lista += `<h3>Total: $${total.toFixed(2)}</h3>`;
+
+lista += `<h3>Dinero restante: $${(presupuesto-total).toFixed(2)}</h3>`;
+
+resultado.innerHTML += lista; 
+</script>
  </body>
   </html>
 

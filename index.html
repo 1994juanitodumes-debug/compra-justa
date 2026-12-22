@@ -149,7 +149,7 @@ alimentosAjustados.forEach(function(alimento) {
 lista += `<h3>Total: $${total.toFixed(2)}</h3>`;
 lista += `<h3>Dinero restante: $${(presupuesto-total).toFixed(2)}</h3>`;
 
-resultado.innerHTML += lista;
+resultado.innerHTML = lista;
 }
 </script>
  </body>

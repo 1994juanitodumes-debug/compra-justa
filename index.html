@@ -137,13 +137,44 @@ const alimentosAjustados = alimentos.map(function(alimento) {
 }); 
   let total = 0;
 let lista = "<h3>Tu canasta de alimentos</h3>";
-alimentosAjustados.forEach(function(alimento) {
-  if (total + alimento.precio <= presupuesto) {
+
+const grupos = [
+  ["Arroz", "Avena"],
+  ["Huevos", "Pollo", "Pescado"],
+  ["Lentejas"],
+  ["Papa", "Tomate", "Cebolla", "Zanahoria"],
+  ["Banano"],
+  ["Leche"],
+  ["Aceite"]
+];
+
+const seleccionados = [];
+
+grupos.forEach(function(grupo) {
+  const alimento = alimentosAjustados.find(function(a) {
+    return grupo.includes(a.nombre) &&
+      !seleccionados.includes(a) &&
+      total + a.precio <= presupuesto;
+  });
+
+  if (alimento) {
+    seleccionados.push(alimento);
     total += alimento.precio;
-    lista += `
-    <p>${alimento.nombre} - ${alimento.cantidad} - $${alimento.precio.toFixed(2)}</p>
-    `;
   }
+});
+
+alimentosAjustados.forEach(function(alimento) {
+  if (!seleccionados.includes(alimento) &&
+      total + alimento.precio <= presupuesto) {
+    seleccionados.push(alimento);
+    total += alimento.precio;
+  }
+});
+
+seleccionados.forEach(function(alimento) {
+  lista += `
+  <p>${alimento.nombre} - ${alimento.cantidad} - $${alimento.precio.toFixed(2)}</p>
+  `;
 });
 
 lista += `<h3>Total: $${total.toFixed(2)}</h3>`;

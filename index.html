@@ -4,7 +4,7 @@
 <meta charset="UTF-8"> 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Compra Justa</title>    
-<style>:
+<style>
  * { box-sizing: border-box; }
  body {
 margin: 0;
@@ -185,7 +185,44 @@ const porDia = presupuesto / personas / 7;
 
 lista += `<p>Presupuesto por persona: $${porPersona.toFixed(2)} por semana</p>`;
 lista += `<p>Presupuesto diario por persona: $${porDia.toFixed(2)}</p>`;
-  resultado.innerHTML = lista;
+  lista += `
+<h2>Menú familiar de 7 días</h2>
+
+<h3>Lunes</h3>
+<p>Desayuno: Avena con banano.</p>
+<p>Almuerzo: Arroz con pollo y ensalada.</p>
+<p>Cena: Sopa de verduras.</p>
+
+<h3>Martes</h3>
+<p>Desayuno: Huevos con arroz.</p>
+<p>Almuerzo: Lentejas con arroz y ensalada.</p>
+<p>Cena: Papa cocida con huevo.</p>
+
+<h3>Miércoles</h3>
+<p>Desayuno: Avena con leche.</p>
+<p>Almuerzo: Arroz con pescado y verduras.</p>
+<p>Cena: Sopa de papa y zanahoria.</p>
+
+<h3>Jueves</h3>
+<p>Desayuno: Banano y avena.</p>
+<p>Almuerzo: Pollo con arroz y ensalada.</p>
+<p>Cena: Lentejas con verduras.</p>
+
+<h3>Viernes</h3>
+<p>Desayuno: Huevos con avena.</p>
+<p>Almuerzo: Arroz con lentejas.</p>
+<p>Cena: Sopa de verduras.</p>
+
+<h3>Sábado</h3>
+<p>Desayuno: Avena con banano.</p>
+<p>Almuerzo: Pescado con papa y ensalada.</p>
+<p>Cena: Arroz con huevo.</p>
+
+<h3>Domingo</h3>
+<p>Desayuno: Huevos con banano.</p>
+<p>Almuerzo: Pollo con arroz y verduras.</p>
+<p>Cena: Sopa de lentejas.</p>
+`; resultado.innerHTML = lista;
 }
 </script>
  </body>

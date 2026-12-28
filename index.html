@@ -214,43 +214,70 @@ const porDia = presupuesto / personas / 7;
 
 lista += `<p>Presupuesto por persona: $${porPersona.toFixed(2)} por semana</p>`;
 lista += `<p>Presupuesto diario por persona: $${porDia.toFixed(2)}</p>`;
-  lista += `
-<h2>Menú familiar de 7 días</h2>
+const tiene = function(nombre) {
+  return seleccionados.some(function(a) {
+    return a.nombre === nombre;
+  });
+};
 
-<h3>Lunes</h3>
-<p>Desayuno: Avena con banano.</p>
-<p>Almuerzo: Arroz con pollo y ensalada.</p>
-<p>Cena: Sopa de verduras.</p>
+const menu = {
+  "Lunes": [
+    ["Desayuno", ["Avena", "Banano"], "Avena con banano"],
+    ["Almuerzo", ["Arroz", "Pollo", "Tomate", "Cebolla"], "Arroz con pollo y ensalada"],
+    ["Cena", ["Papa", "Zanahoria", "Cebolla"], "Sopa de verduras"]
+  ],
+  "Martes": [
+    ["Desayuno", ["Huevos", "Arroz"], "Huevos con arroz"],
+    ["Almuerzo", ["Lentejas", "Arroz", "Tomate"], "Lentejas con arroz"],
+    ["Cena", ["Papa", "Huevos"], "Papa cocida con huevo"]
+  ],
+  "Miércoles": [
+    ["Desayuno", ["Avena", "Leche"], "Avena con leche"],
+    ["Almuerzo", ["Arroz", "Pescado", "Zanahoria"], "Arroz con pescado y verduras"],
+    ["Cena", ["Papa", "Zanahoria"], "Sopa de papa y zanahoria"]
+  ],
+  "Jueves": [
+    ["Desayuno", ["Banano", "Avena"], "Banano con avena"],
+    ["Almuerzo", ["Pollo", "Arroz", "Tomate"], "Pollo con arroz"],
+    ["Cena", ["Lentejas", "Zanahoria"], "Lentejas con verduras"]
+  ],
+  "Viernes": [
+    ["Desayuno", ["Huevos", "Avena"], "Huevos con avena"],
+    ["Almuerzo", ["Arroz", "Lentejas"], "Arroz con lentejas"],
+    ["Cena", ["Papa", "Zanahoria", "Cebolla"], "Sopa de verduras"]
+  ],
+  "Sábado": [
+    ["Desayuno", ["Avena", "Banano"], "Avena con banano"],
+    ["Almuerzo", ["Pescado", "Papa", "Tomate"], "Pescado con papa"],
+    ["Cena", ["Arroz", "Huevos"], "Arroz con huevo"]
+  ],
+  "Domingo": [
+    ["Desayuno", ["Huevos", "Banano"], "Huevos con banano"],
+    ["Almuerzo", ["Pollo", "Arroz", "Zanahoria"], "Pollo con arroz y verduras"],
+    ["Cena", ["Lentejas", "Zanahoria"], "Sopa de lentejas"]
+  ]
+};
 
-<h3>Martes</h3>
-<p>Desayuno: Huevos con arroz.</p>
-<p>Almuerzo: Lentejas con arroz y ensalada.</p>
-<p>Cena: Papa cocida con huevo.</p>
+lista += "<h2>Menú familiar de 7 días</h2>";
 
-<h3>Miércoles</h3>
-<p>Desayuno: Avena con leche.</p>
-<p>Almuerzo: Arroz con pescado y verduras.</p>
-<p>Cena: Sopa de papa y zanahoria.</p>
+Object.keys(menu).forEach(function(dia) {
+  lista += "<h3>" + dia + "</h3>";
 
-<h3>Jueves</h3>
-<p>Desayuno: Banano y avena.</p>
-<p>Almuerzo: Pollo con arroz y ensalada.</p>
-<p>Cena: Lentejas con verduras.</p>
+  menu[dia].forEach(function(comida) {
+    const disponibles = comida[1].every(tiene);
 
-<h3>Viernes</h3>
-<p>Desayuno: Huevos con avena.</p>
-<p>Almuerzo: Arroz con lentejas.</p>
-<p>Cena: Sopa de verduras.</p>
+    lista += "<p>" + comida[0] + ": ";
 
-<h3>Sábado</h3>
-<p>Desayuno: Avena con banano.</p>
-<p>Almuerzo: Pescado con papa y ensalada.</p>
-<p>Cena: Arroz con huevo.</p>
+    if (disponibles) {
+      lista += comida[2];
+    } else {
+      lista += "Comida por adaptar según los alimentos disponibles.";
+    }
 
-<h3>Domingo</h3>
-<p>Desayuno: Huevos con banano.</p>
-<p>Almuerzo: Pollo con arroz y verduras.</p>
-<p>Cena: Sopa de lentejas.</p>
+    lista += "</p>";
+  });
+});
+
 `; resultado.innerHTML = lista;
 }
 </script>

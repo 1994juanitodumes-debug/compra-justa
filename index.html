@@ -259,7 +259,6 @@ const menu = {
 };
 
 lista += "<h2>Menú familiar de 7 días</h2>";
-
 Object.keys(menu).forEach(function(dia) {
   lista += "<h3>" + dia + "</h3>";
 
@@ -271,7 +270,7 @@ Object.keys(menu).forEach(function(dia) {
     if (disponibles) {
       lista += comida[2];
     } else {
-      lista += "Comida por adaptar según los alimentos disponibles.";
+      lista += comida[1].filter(tiene).length ? "Ingredientes disponibles: " + comida[1].filter(tiene).join(", ") : "No hay ingredientes de esta comida en tu canasta.";
     }
 
     lista += "</p>";

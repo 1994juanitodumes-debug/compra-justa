@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Compra Justa</title>    
 <style>
- * {
+ 
+* {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #f2f5fa;
+    background: linear-gradient(180deg, #fff3e5, #fce8f1, #f5f0ff);
     color: #263449;
 }
 
@@ -23,75 +24,122 @@ body {
 }
 
 h1 {
-    color: #183153;
+    color: #263b70;
     text-align: center;
-    font-size: 30px;
+    font-size: 32px;
+    font-weight: bold;
 }
 
-p {
-    color: #65748a;
+h1::before {
+    content: "🛒 ";
+}
+
+.container > p {
+    color: #714d70;
     text-align: center;
     line-height: 1.5;
+    font-weight: bold;
 }
 
 .card {
     background: white;
-    padding: 20px;
-    border-radius: 16px;
-    margin-bottom: 18px;
-    box-shadow: 0 3px 12px #00000012;
+    padding: 22px;
+    border-radius: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 18px #6c477b20;
+    border: 1px solid #f3dce9;
 }
 
 h2 {
-    color: #183153;
+    color: #57358c;
 }
 
 label {
     display: block;
     margin: 14px 0 6px;
     font-weight: bold;
+    color: #394b75;
 }
 
 input {
     width: 100%;
-    padding: 13px;
-    border: 1px solid #d5deea;
-    border-radius: 9px;
+    padding: 14px;
+    border: 2px solid #e3d5ed;
+    border-radius: 12px;
     font-size: 16px;
+    background: #fffafd;
+}
+
+input:focus {
+    outline: none;
+    border-color: #a35ac5;
 }
 
 button {
     width: 100%;
-    padding: 15px;
-    background: #f39a1e;
-    color: #183153;
+    padding: 16px;
+    background: linear-gradient(90deg, #ed3765, #f47b42);
+    color: white;
     border: none;
-    border-radius: 10px;
-    font-size: 17px;
+    border-radius: 30px;
+    font-size: 18px;
     font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px #ed376544;
 }
 
 #resultado {
-    margin-top: 20px;
-    padding: 15px;
+    margin-top: 22px;
+    padding: 17px;
     background: white;
-    border-radius: 12px;
+    border-radius: 20px;
     line-height: 1.7;
+    box-shadow: 0 5px 18px #6c477b20;
 }
 
-#resultado h2,
+#resultado h2 {
+    color: #ffffff;
+    background: linear-gradient(90deg, #ef9b32, #f4bd55);
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+#resultado h2:nth-of-type(2) {
+    background: linear-gradient(90deg, #57358c, #8956b5);
+}
+
 #resultado h3 {
-    color: #183153;
+    color: #57358c;
+    background: #f5edff;
+    padding: 9px;
+    border-radius: 9px;
+}
+
+#resultado p {
+    color: #39445c;
+    text-align: left;
+    padding: 7px;
+    border-bottom: 1px solid #f0e5ef;
+    line-height: 1.6;
 }
 
 @media (max-width: 480px) {
     .container {
-        margin: 10px auto;
+        margin: 8px auto;
         padding: 12px;
     }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .card {
+        padding: 16px;
+    }
 }
-</style>
-    
+
+</style>   
 </head>
 <body>
 <div class="container">
@@ -123,21 +171,6 @@ if (presupuesto <= 0 || personas <= 0 || ciudad.trim() === "") {
  resultado.innerHTML = "Completa todos los datos correctamente.";
   return;
 }
-resultado.innerHTML = `
-<h2>Tu canasta familiar</h2>
-<p>Ciudad: ${ciudad}</p>
-<p>Personas: ${personas}</p>
-<p>Presupuesto disponible: $${presupuesto.toFixed(2)}</p>
-<h3>Organiza tus alimentos</h3>
-<ul>
-<li>Arroz y otros cereales</li>
-<li>Huevos y proteínas</li>
-<li>Verduras y hortalizas</li>
-<li>Frutas</li>
-<li>Legumbres</li>
-</ul>
-<p>Los precios pueden variar según el establecimiento.</p>
-`;
  const alimentos = [
 {nombre:"Arroz", cantidad:"2 kg", precio:2.50},
 {nombre:"Huevos", cantidad:"12 unidades", precio:3.00},
@@ -179,7 +212,6 @@ const grupos = [
 ];
 
 const seleccionados = [];
-
 grupos.forEach(function(grupo) {
   const alimento = alimentosAjustados.find(function(a) {
     return grupo.includes(a.nombre) &&
@@ -206,8 +238,6 @@ seleccionados.forEach(function(alimento) {
   <p>${alimento.nombre} - ${alimento.cantidad}</p>
   `;
 });
- const porPersona = presupuesto / personas;
-const porDia = presupuesto / personas / 7;
 const tiene = function(nombre) {
   return seleccionados.some(function(a) {
     return a.nombre === nombre;

@@ -203,18 +203,11 @@ alimentosAjustados.forEach(function(alimento) {
 
 seleccionados.forEach(function(alimento) {
   lista += `
-  <p>${alimento.nombre} - ${alimento.cantidad} - $${alimento.precio.toFixed(2)}</p>
+  <p>${alimento.nombre} - ${alimento.cantidad}</p>
   `;
 });
-
-lista += `<h3>Total: $${total.toFixed(2)}</h3>`;
-lista += `<h3>Dinero restante: $${(presupuesto-total).toFixed(2)}</h3>`;
-
  const porPersona = presupuesto / personas;
 const porDia = presupuesto / personas / 7;
-
-lista += `<p>Presupuesto por persona: $${porPersona.toFixed(2)} por semana</p>`;
-lista += `<p>Presupuesto diario por persona: $${porDia.toFixed(2)}</p>`;
 const tiene = function(nombre) {
   return seleccionados.some(function(a) {
     return a.nombre === nombre;

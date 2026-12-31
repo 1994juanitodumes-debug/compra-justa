@@ -163,145 +163,171 @@ button {
  </div> 
 <script>
 function generarMenu() {
-const presupuesto = Number(document.getElementById("presupuesto").value);
-const personas = Number(document.getElementById("personas").value);
-const ciudad = document.getElementById("ciudad").value;
-const resultado = document.getElementById("resultado");
-if (presupuesto <= 0 || personas <= 0 || ciudad.trim() === "") {
- resultado.innerHTML = "Completa todos los datos correctamente.";
-  return;
-}
- const alimentos = [
-{nombre:"Arroz", cantidad:"2 kg", precio:2.50},
-{nombre:"Huevos", cantidad:"12 unidades", precio:3.00},
-{nombre:"Pollo", cantidad:"1 kg", precio:4.00},
-{nombre:"Lentejas", cantidad:"1 kg", precio:2.00},
-{nombre:"Papa", cantidad:"2 kg", precio:2.00},
-{nombre:"Tomate", cantidad:"1 kg", precio:1.50},
-{nombre:"Cebolla", cantidad:"1 kg", precio:1.50},
-{nombre:"Banano", cantidad:"1 kg", precio:1.50},
-{nombre:"Zanahoria", cantidad:"1 kg", precio:1.00},
-{nombre:"Avena", cantidad:"500 g", precio:1.00},
-  {nombre:"Leche", cantidad:"2 litros", precio:2.50},
-{nombre:"Aceite", cantidad:"500 ml", precio:1.50},
-{nombre:"Pescado", cantidad:"1 kg", precio:3.50} 
-];
- const factor = personas / 4;
+  const presupuesto = Number(document.getElementById("presupuesto").value);
+  const personas = Number(document.getElementById("personas").value);
+  const ciudad = document.getElementById("ciudad").value.trim();
+  const resultado = document.getElementById("resultado");
 
-const alimentosAjustados = alimentos.map(function(alimento) {
-  const numero = parseFloat(alimento.cantidad);
-  const unidad = alimento.cantidad.replace(/[0-9.]/g, "").trim();
+  if (!Number.isFinite(presupuesto) || presupuesto <= 0 ||
+      !Number.isInteger(personas) || personas <= 0 || ciudad === "") {
+    resultado.innerHTML = "Completa todos los datos correctamente.";
+    return;
+  }
 
-  return {
-    nombre: alimento.nombre,
-    cantidad: (numero * factor).toFixed(2) + " " + unidad,
-    precio: alimento.precio * factor
-  };
-}); 
+  const alimentos = [
+    {nombre:"Arroz", cantidad:"2 kg", precio:2.50},
+    {nombre:"Huevos", cantidad:"12 unidades", precio:3.00},
+    {nombre:"Pollo", cantidad:"1 kg", precio:4.00},
+    {nombre:"Lentejas", cantidad:"1 kg", precio:2.00},
+    {nombre:"Papa", cantidad:"2 kg", precio:2.00},
+    {nombre:"Tomate", cantidad:"1 kg", precio:1.50},
+    {nombre:"Cebolla", cantidad:"1 kg", precio:1.50},
+    {nombre:"Banano", cantidad:"1 kg", precio:1.50},
+    {nombre:"Zanahoria", cantidad:"1 kg", precio:1.00},
+    {nombre:"Avena", cantidad:"500 g", precio:1.00},
+    {nombre:"Leche", cantidad:"2 litros", precio:2.50},
+    {nombre:"Aceite", cantidad:"500 ml", precio:1.50},
+    {nombre:"Pescado", cantidad:"1 kg", precio:3.50}
+  ];
+
+  const factor = personas / 4;
+
+  const alimentosAjustados = alimentos.map(function(alimento) {
+    const numero = parseFloat(alimento.cantidad);
+    const unidad = alimento.cantidad.replace(/[0-9.]/g, "").trim();
+
+    return {
+      nombre: alimento.nombre,
+      cantidad: (numero * factor).toFixed(2) + " " + unidad,
+      precio: alimento.precio * factor
+    };
+  });
+
   let total = 0;
-let lista = "<h3>Tu canasta de alimentos</h3>";
+  let lista = "<h2>Tu canasta de alimentos</h2>";
 
-const grupos = [
-  ["Arroz", "Avena"],
-  ["Huevos", "Pollo", "Pescado"],
-  ["Lentejas"],
-  ["Papa", "Tomate", "Cebolla", "Zanahoria"],
-  ["Banano"],
-  ["Leche"],
-  ["Aceite"]
-];
+  const grupos = [
+    ["Arroz", "Avena"],
+    ["Huevos", "Pollo", "Pescado"],
+    ["Lentejas"],
+    ["Papa", "Tomate", "Cebolla", "Zanahoria"],
+    ["Banano"],
+    ["Leche"],
+    ["Aceite"]
+  ];
 
-const seleccionados = [];
-grupos.forEach(function(grupo) {
-  const alimento = alimentosAjustados.find(function(a) {
-    return grupo.includes(a.nombre) &&
-      !seleccionados.includes(a) &&
-      total + a.precio <= presupuesto;
-  });
+  const seleccionados = [];
 
-  if (alimento) {
-    seleccionados.push(alimento);
-    total += alimento.precio;
-  }
-});
+  grupos.forEach(function(grupo) {
+    const alimento = alimentosAjustados.find(function(a) {
+      return grupo.includes(a.nombre) &&
+        !seleccionados.includes(a) &&
+        total + a.precio <= presupuesto;
+    });
 
-alimentosAjustados.forEach(function(alimento) {
-  if (!seleccionados.includes(alimento) &&
-      total + alimento.precio <= presupuesto) {
-    seleccionados.push(alimento);
-    total += alimento.precio;
-  }
-});
-
-seleccionados.forEach(function(alimento) {
-  lista += `
-  <p>${alimento.nombre} - ${alimento.cantidad}</p>
-  `;
-});
-const tiene = function(nombre) {
-  return seleccionados.some(function(a) {
-    return a.nombre === nombre;
-  });
-};
-
-const menu = {
-  "Lunes": [
-    ["Desayuno", ["Avena", "Banano"], "Avena con banano"],
-    ["Almuerzo", ["Arroz", "Pollo", "Tomate", "Cebolla"], "Arroz con pollo y ensalada"],
-    ["Cena", ["Papa", "Zanahoria", "Cebolla"], "Sopa de verduras"]
-  ],
-  "Martes": [
-    ["Desayuno", ["Huevos", "Arroz"], "Huevos con arroz"],
-    ["Almuerzo", ["Lentejas", "Arroz", "Tomate"], "Lentejas con arroz"],
-    ["Cena", ["Papa", "Huevos"], "Papa cocida con huevo"]
-  ],
-  "Miércoles": [
-    ["Desayuno", ["Avena", "Leche"], "Avena con leche"],
-    ["Almuerzo", ["Arroz", "Pescado", "Zanahoria"], "Arroz con pescado y verduras"],
-    ["Cena", ["Papa", "Zanahoria"], "Sopa de papa y zanahoria"]
-  ],
-  "Jueves": [
-    ["Desayuno", ["Banano", "Avena"], "Banano con avena"],
-    ["Almuerzo", ["Pollo", "Arroz", "Tomate"], "Pollo con arroz"],
-    ["Cena", ["Lentejas", "Zanahoria"], "Lentejas con verduras"]
-  ],
-  "Viernes": [
-    ["Desayuno", ["Huevos", "Avena"], "Huevos con avena"],
-    ["Almuerzo", ["Arroz", "Lentejas"], "Arroz con lentejas"],
-    ["Cena", ["Papa", "Zanahoria", "Cebolla"], "Sopa de verduras"]
-  ],
-  "Sábado": [
-    ["Desayuno", ["Avena", "Banano"], "Avena con banano"],
-    ["Almuerzo", ["Pescado", "Papa", "Tomate"], "Pescado con papa"],
-    ["Cena", ["Arroz", "Huevos"], "Arroz con huevo"]
-  ],
-  "Domingo": [
-    ["Desayuno", ["Huevos", "Banano"], "Huevos con banano"],
-    ["Almuerzo", ["Pollo", "Arroz", "Zanahoria"], "Pollo con arroz y verduras"],
-    ["Cena", ["Lentejas", "Zanahoria"], "Sopa de lentejas"]
-  ]
-};
-
-lista += "<h2>Menú familiar de 7 días</h2>";
-Object.keys(menu).forEach(function(dia) {
-  lista += "<h3>" + dia + "</h3>";
-
-  menu[dia].forEach(function(comida) {
-    const disponibles = comida[1].every(tiene);
-
-    lista += "<p>" + comida[0] + ": ";
-
-    if (disponibles) {
-      lista += comida[2];
-    } else {
-      lista += comida[1].filter(tiene).length ? "Ingredientes disponibles: " + comida[1].filter(tiene).join(", ") : "No hay ingredientes de esta comida en tu canasta.";
+    if (alimento) {
+      seleccionados.push(alimento);
+      total += alimento.precio;
     }
-
-    lista += "</p>";
   });
-});
 
-resultado.innerHTML = lista;
+  alimentosAjustados.forEach(function(alimento) {
+    if (!seleccionados.includes(alimento) &&
+        total + alimento.precio <= presupuesto) {
+      seleccionados.push(alimento);
+      total += alimento.precio;
+    }
+  });
+
+  seleccionados.forEach(function(alimento) {
+    lista += `
+      <p>${alimento.nombre} - ${alimento.cantidad} - $${alimento.precio.toFixed(2)}</p>
+    `;
+  });
+
+  const tiene = function(nombre) {
+    return seleccionados.some(function(a) {
+      return a.nombre === nombre;
+    });
+  };
+
+  const restante = presupuesto - total;
+
+  lista += `
+    <h3>Total de la canasta: $${total.toFixed(2)}</h3>
+    <p>Dinero disponible: $${restante.toFixed(2)}</p>
+    <p>Ciudad: ${ciudad}</p>
+    <p>Personas: ${personas}</p>
+    <p>Presupuesto por persona: $${(presupuesto / personas).toFixed(2)}</p>
+    <p>Presupuesto diario por persona: $${(presupuesto / personas / 7).toFixed(2)}</p>
+  `;
+
+  const menu = {
+    "Lunes": [
+      ["Desayuno", ["Avena", "Banano"], "Avena con banano"],
+      ["Almuerzo", ["Arroz", "Pollo", "Tomate", "Cebolla"], "Arroz con pollo y ensalada"],
+      ["Cena", ["Papa", "Zanahoria", "Cebolla"], "Sopa de verduras"]
+    ],
+    "Martes": [
+      ["Desayuno", ["Huevos", "Arroz"], "Huevos con arroz"],
+      ["Almuerzo", ["Lentejas", "Arroz", "Tomate"], "Lentejas con arroz"],
+      ["Cena", ["Papa", "Huevos"], "Papa cocida con huevo"]
+    ],
+    "Miércoles": [
+      ["Desayuno", ["Avena", "Leche"], "Avena con leche"],
+      ["Almuerzo", ["Arroz", "Pescado", "Zanahoria"], "Arroz con pescado y verduras"],
+      ["Cena", ["Papa", "Zanahoria"], "Sopa de papa y zanahoria"]
+    ],
+    "Jueves": [
+      ["Desayuno", ["Banano", "Avena"], "Banano con avena"],
+      ["Almuerzo", ["Pollo", "Arroz", "Tomate"], "Pollo con arroz"],
+      ["Cena", ["Lentejas", "Zanahoria"], "Lentejas con verduras"]
+    ],
+    "Viernes": [
+      ["Desayuno", ["Huevos", "Avena"], "Huevos con avena"],
+      ["Almuerzo", ["Arroz", "Lentejas"], "Arroz con lentejas"],
+      ["Cena", ["Papa", "Zanahoria", "Cebolla"], "Sopa de verduras"]
+    ],
+    "Sábado": [
+      ["Desayuno", ["Avena", "Banano"], "Avena con banano"],
+      ["Almuerzo", ["Pescado", "Papa", "Tomate"], "Pescado con papa"],
+      ["Cena", ["Arroz", "Huevos"], "Arroz con huevo"]
+    ],
+    "Domingo": [
+      ["Desayuno", ["Huevos", "Banano"], "Huevos con banano"],
+      ["Almuerzo", ["Pollo", "Arroz", "Zanahoria"], "Pollo con arroz y verduras"],
+      ["Cena", ["Lentejas", "Zanahoria"], "Sopa de lentejas"]
+    ]
+  };
+
+  lista += "<h2>Menú familiar de 7 días</h2>";
+
+  Object.keys(menu).forEach(function(dia) {
+    lista += "<h3>" + dia + "</h3>";
+
+    menu[dia].forEach(function(comida) {
+      const disponibles = comida[1].every(tiene);
+      const ingredientes = comida[1].filter(tiene);
+      const faltan = comida[1].filter(function(nombre) {
+        return !tiene(nombre);
+      });
+
+      lista += "<p><strong>" + comida[0] + ":</strong> ";
+
+      if (disponibles) {
+        lista += comida[2];
+      } else if (ingredientes.length > 0) {
+        lista += "Preparación posible: " + ingredientes.join(", ");
+        lista += ". Faltan: " + faltan.join(", ");
+      } else {
+        lista += "No hay ingredientes suficientes en la canasta.";
+      }
+
+      lista += "</p>";
+    });
+  });
+
+  resultado.innerHTML = lista;
 }
 </script>
  </body>

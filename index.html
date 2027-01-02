@@ -205,40 +205,40 @@ const alimentos = [
 
   let total = 0;
   let lista = "<h2>Tu canasta de alimentos</h2>";
-
   const grupos = [
     ["Arroz", "Avena"],
     ["Huevos", "Pollo", "Pescado"],
-    ["Lentejas"],
-    ["Papa", "Tomate", "Cebolla", "Zanahoria"],
-    ["Banano"],
+    ["Lentejas", "Frejoles"],
+    ["Papa", "Tomate", "Cebolla", "Zanahoria", "Col"],
+    ["Banano", "Papaya"],
     ["Leche"],
     ["Aceite"]
-  ];
-
+];
   const seleccionados = [];
 
-  grupos.forEach(function(grupo) {
-    const alimento = alimentosAjustados.find(function(a) {
-      return grupo.includes(a.nombre) &&
-        !seleccionados.includes(a) &&
-        total + a.precio <= presupuesto;
+// Primero seleccionamos alimentos de cada grupo
+grupos.forEach(function(grupo) {
+    const opciones = alimentosAjustados.filter(function(a) {
+        return grupo.includes(a.nombre) &&
+            !seleccionados.includes(a) &&
+            total + a.precio <= presupuesto;
     });
 
-    if (alimento) {
-      seleccionados.push(alimento);
-      total += alimento.precio;
+    if (opciones.length > 0) {
+        const alimento = opciones[0];
+        seleccionados.push(alimento);
+        total += alimento.precio;
     }
-  });
+});
 
-  alimentosAjustados.forEach(function(alimento) {
+// Después aprovechamos el dinero restante
+alimentosAjustados.forEach(function(alimento) {
     if (!seleccionados.includes(alimento) &&
         total + alimento.precio <= presupuesto) {
-      seleccionados.push(alimento);
-      total += alimento.precio;
+        seleccionados.push(alimento);
+        total += alimento.precio;
     }
-  });
-
+});
   seleccionados.forEach(function(alimento) {
     lista += `
       <p>${alimento.nombre} - ${alimento.cantidad} - $${alimento.precio.toFixed(2)}</p>

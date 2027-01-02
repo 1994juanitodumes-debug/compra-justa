@@ -173,25 +173,25 @@ function generarMenu() {
     resultado.innerHTML = "Completa todos los datos correctamente.";
     return;
   }
-
-  const alimentos = [
+const alimentos = [
     {nombre:"Arroz", cantidad:"2 kg", precio:2.50},
     {nombre:"Huevos", cantidad:"12 unidades", precio:3.00},
     {nombre:"Pollo", cantidad:"1 kg", precio:4.00},
     {nombre:"Lentejas", cantidad:"1 kg", precio:2.00},
+    {nombre:"Frejoles", cantidad:"1 kg", precio:2.00},
     {nombre:"Papa", cantidad:"2 kg", precio:2.00},
     {nombre:"Tomate", cantidad:"1 kg", precio:1.50},
     {nombre:"Cebolla", cantidad:"1 kg", precio:1.50},
-    {nombre:"Banano", cantidad:"1 kg", precio:1.50},
     {nombre:"Zanahoria", cantidad:"1 kg", precio:1.00},
+    {nombre:"Banano", cantidad:"1 kg", precio:1.50},
+    {nombre:"Papaya", cantidad:"1 unidad", precio:1.50},
     {nombre:"Avena", cantidad:"500 g", precio:1.00},
     {nombre:"Leche", cantidad:"2 litros", precio:2.50},
     {nombre:"Aceite", cantidad:"500 ml", precio:1.50},
-    {nombre:"Pescado", cantidad:"1 kg", precio:3.50}
-  ];
-
+    {nombre:"Pescado", cantidad:"1 kg", precio:3.50},
+    {nombre:"Col", cantidad:"1 unidad", precio:1.00}
+];
   const factor = personas / 4;
-
   const alimentosAjustados = alimentos.map(function(alimento) {
     const numero = parseFloat(alimento.cantidad);
     const unidad = alimento.cantidad.replace(/[0-9.]/g, "").trim();
